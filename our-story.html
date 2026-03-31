@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Oud Salman</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0B0B0B',
+                            gold: '#C8A96A',
+                            white: '#EDEDED',
+                            dark: '#121212',
+                        }
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0B;
+            color: #EDEDED;
+            font-family: 'Cormorant Garamond', serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 20px rgba(200, 169, 106, 0.25);
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(200,169,106,0.08) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .btn-gold:hover::after {
+            transform: translateX(100%);
+        }
+        .gold-line {
+            background: linear-gradient(90deg, transparent, #C8A96A, transparent);
+        }
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .product-card:hover {
+            border-color: rgba(200, 169, 106, 0.35);
+            transform: translateY(-4px);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+        .product-card:hover .product-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.015;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+        .delay-4 { animation-delay: 0.6s; opacity: 0; }
+        .delay-5 { animation-delay: 0.75s; opacity: 0; }
+        
+        /* Form styling */
+        input, textarea, select {
+            background: rgba(18,18,18,0.8);
+            border: 1px solid rgba(200,169,106,0.15);
+            color: #EDEDED;
+            font-family: 'Cormorant Garamond', serif;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: rgba(200,169,106,0.5);
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(237,237,237,0.3);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-gold selection:text-brand-black">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-brand-black/80 backdrop-blur-md border-b border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            <a href="oud-salman.html" class="font-playfair text-2xl tracking-wide text-brand-white hover:text-brand-gold transition duration-300">
+                Oud Salman
+            </a>
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-white/80 hover:text-brand-gold transition" aria-label="Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="oud-salman.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Home</a>
+                <a href="shop.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Shop</a>
+                <a href="our-story.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-gold">Our Story</a>
+                <a href="contact.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Contact</a>
+            </nav>
+            <a href="shop.html" class="hidden md:block text-brand-gold hover:text-brand-white transition duration-300" aria-label="Cart">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            </a>
+        </div>
+        <!-- Mobile nav -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-brand-gold/10 bg-brand-black/95 backdrop-blur-md">
+            <nav class="flex flex-col items-center gap-6 py-8">
+                <a href="oud-salman.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Home</a>
+                <a href="shop.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Shop</a>
+                <a href="our-story.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-gold">Our Story</a>
+                <a href="contact.html" class="text-sm tracking-[0.2em] uppercase font-cormorant text-brand-white/80 hover:text-brand-gold transition duration-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="pt-32 pb-20 bg-brand-black relative overflow-hidden">
+            <div class="absolute inset-0 opacity-25">
+                <img src="images/hero.jpeg" alt="" class="w-full h-full object-cover mix-blend-screen" />
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-black/50 via-brand-black/70 to-brand-black"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 text-center">
+                <p class="font-cormorant text-brand-gold tracking-[0.3em] uppercase text-xs mb-4 animate-fade-up">Heritage</p>
+                <h1 class="font-playfair text-5xl md:text-6xl text-brand-white tracking-tight mb-6 animate-fade-up delay-1">Our Story</h1>
+                <div class="w-14 h-px gold-line mx-auto animate-fade-up delay-2"></div>
+            </div>
+        </section>
+
+        <!-- Story Content -->
+        <section class="py-20 md:py-28 bg-brand-black">
+            <div class="max-w-4xl mx-auto px-6 md:px-12">
+
+                <!-- Block 1: Origin -->
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20 mb-24">
+                    <div class="w-full md:w-2/5 relative h-[300px] md:h-[400px] rounded-sm overflow-hidden flex-shrink-0">
+                        <img src="images/image1.jpeg" alt="The Beginning" class="w-full h-full object-cover opacity-60 mix-blend-screen" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="w-full md:w-3/5">
+                        <span class="font-cormorant text-brand-gold tracking-[0.3em] uppercase text-xs">Chapter One</span>
+                        <h2 class="font-playfair text-2xl md:text-3xl text-brand-white tracking-wide mt-3 mb-6">The Beginning</h2>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose mb-4">
+                            [Your story begins here. Share how Oud Salman started — the first encounter with rare oud, the moment of inspiration, the passion that ignited a lifelong pursuit of the finest fragrances.]
+                        </p>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose">
+                            [Describe the early days — the travels, the discoveries, the mentors and traders who shaped your understanding of this ancient art.]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Decorative divider -->
+                <div class="flex items-center justify-center gap-4 mb-24">
+                    <div class="w-16 h-px bg-brand-gold/20"></div>
+                    <i data-lucide="flame" class="w-4 h-4 text-brand-gold/40"></i>
+                    <div class="w-16 h-px bg-brand-gold/20"></div>
+                </div>
+
+                <!-- Block 2: The Craft -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20 mb-24">
+                    <div class="w-full md:w-2/5 relative h-[300px] md:h-[400px] rounded-sm overflow-hidden flex-shrink-0">
+                        <img src="images/image2.jpeg" alt="The Craft" class="w-full h-full object-cover opacity-50 mix-blend-screen" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="w-full md:w-3/5">
+                        <span class="font-cormorant text-brand-gold tracking-[0.3em] uppercase text-xs">Chapter Two</span>
+                        <h2 class="font-playfair text-2xl md:text-3xl text-brand-white tracking-wide mt-3 mb-6">The Craft</h2>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose mb-4">
+                            [Describe the sourcing process — the forests of Cambodia, India, Indonesia. The relationships with harvesters. The painstaking selection of only the finest pieces.]
+                        </p>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose">
+                            [Explain what makes your oud different — aging processes, grading standards, the expertise required to distinguish the exceptional from the ordinary.]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Decorative divider -->
+                <div class="flex items-center justify-center gap-4 mb-24">
+                    <div class="w-16 h-px bg-brand-gold/20"></div>
+                    <i data-lucide="flame" class="w-4 h-4 text-brand-gold/40"></i>
+                    <div class="w-16 h-px bg-brand-gold/20"></div>
+                </div>
+
+                <!-- Block 3: The Vision -->
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20 mb-16">
+                    <div class="w-full md:w-2/5 relative h-[300px] md:h-[400px] rounded-sm overflow-hidden flex-shrink-0 bg-brand-dark/30 border border-brand-white/5 flex items-center justify-center">
+                        <div class="text-center px-6">
+                            <i data-lucide="image" class="w-10 h-10 text-brand-gold/20 mx-auto mb-3"></i>
+                            <span class="font-cormorant text-brand-white/30 text-sm tracking-wider">Image placeholder</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-3/5">
+                        <span class="font-cormorant text-brand-gold tracking-[0.3em] uppercase text-xs">Chapter Three</span>
+                        <h2 class="font-playfair text-2xl md:text-3xl text-brand-white tracking-wide mt-3 mb-6">The Vision</h2>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose mb-4">
+                            [Share the mission of Oud Salman — to bring the world's rarest oud to connoisseurs who appreciate true quality. The values that guide every decision.]
+                        </p>
+                        <p class="text-brand-white/65 font-cormorant text-lg leading-loose">
+                            [Describe where Oud Salman is headed — new collections, exclusive partnerships, the commitment to preserving the heritage of oud for future generations.]
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Values Strip -->
+        <section class="py-20 bg-brand-black border-t border-brand-white/5">
+            <div class="max-w-5xl mx-auto px-6 md:px-12">
+                <h2 class="font-playfair text-2xl text-brand-white tracking-wide text-center mb-16">What We Stand For</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="w-14 h-14 rounded-full border border-brand-gold/25 flex items-center justify-center mb-5 mx-auto">
+                            <i data-lucide="gem" class="w-5 h-5 text-brand-gold stroke-[1.2]"></i>
+                        </div>
+                        <h3 class="font-playfair text-lg text-brand-white mb-3">Authenticity</h3>
+                        <p class="font-cormorant text-brand-white/50 leading-relaxed text-[15px]">[Placeholder — your commitment to genuine, unadulterated oud from trusted sources.]</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 rounded-full border border-brand-gold/25 flex items-center justify-center mb-5 mx-auto">
+                            <i data-lucide="heart" class="w-5 h-5 text-brand-gold stroke-[1.2]"></i>
+                        </div>
+                        <h3 class="font-playfair text-lg text-brand-white mb-3">Passion</h3>
+                        <p class="font-cormorant text-brand-white/50 leading-relaxed text-[15px]">[Placeholder — the love and dedication behind every piece in the collection.]</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 rounded-full border border-brand-gold/25 flex items-center justify-center mb-5 mx-auto">
+                            <i data-lucide="crown" class="w-5 h-5 text-brand-gold stroke-[1.2]"></i>
+                        </div>
+                        <h3 class="font-playfair text-lg text-brand-white mb-3">Heritage</h3>
+                        <p class="font-cormorant text-brand-white/50 leading-relaxed text-[15px]">[Placeholder — honoring the centuries-old tradition of Arabian oud culture.]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 bg-brand-black">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+                <div class="bg-brand-dark/30 border border-brand-white/5 p-12 md:p-16 rounded-sm">
+                    <h2 class="font-playfair text-2xl md:text-3xl text-brand-white tracking-wide mb-4">Experience the Collection</h2>
+                    <p class="font-cormorant text-brand-white/50 text-lg mb-8">Discover what years of curation have brought together.</p>
+                    <a href="shop.html" class="btn-gold inline-block bg-brand-gold text-brand-black px-10 py-3.5 tracking-[0.2em] uppercase text-xs font-cormorant font-medium hover:bg-brand-gold/90 transition duration-300">
+                        View Collection
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-brand-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center text-center">
+            <a href="oud-salman.html" class="font-playfair text-2xl tracking-widest text-brand-white mb-5 block">
+                Oud Salman
+            </a>
+            <p class="font-cormorant text-brand-gold tracking-[0.25em] uppercase text-[11px] mb-12">
+                Luxury &bull; Heritage &bull; Exclusivity
+            </p>
+            <div class="flex gap-6 mb-12">
+                <a href="#" class="text-brand-white/40 hover:text-brand-gold transition duration-300" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="text-brand-white/40 hover:text-brand-gold transition duration-300" aria-label="X">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+            <div class="text-brand-white/35 text-xs font-cormorant tracking-wider">
+                &copy; <span id="year"></span> Oud Salman. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
